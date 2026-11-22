@@ -4,12 +4,45 @@ import QtQuick.Layouts
 import services_gui
 
 ApplicationWindow {
+    id: root
+
     visible: true
     title: qsTr("Services")
     width: 900
     height: 600
 
     Component.onCompleted: Backend.init()
+
+    function openProperties(row) {
+        const component = Qt.createComponent("PropertiesWindow.qml");
+
+        if (component.status === Component.Error) {
+            console.error("Failed to load PropertiesWindow.qml:", component.errorString());
+            return;
+        }
+
+        if (component.status === Component.Ready) {
+            const window = component.createObject(root.contentItem, { row: row });
+            if (window) {
+                window.open();
+            } else {
+                console.error("Failed to create PropertiesWindow:", component.errorString());
+            }
+        } else {
+            component.statusChanged.connect(() => {
+                if (component.status === Component.Error) {
+                    console.error("Failed to load PropertiesWindow.qml:", component.errorString());
+                } else if (component.status === Component.Ready) {
+                    const window = component.createObject(root.contentItem, { row: row });
+                    if (window) {
+                        window.open();
+                    } else {
+                        console.error("Failed to create PropertiesWindow:", component.errorString());
+                    }
+                }
+            });
+        }
+    }
 
     menuBar: MenuBar {
         Menu {
@@ -120,6 +153,14 @@ ApplicationWindow {
                             text: qsTr("Restart")
                             onTriggered: Backend.restart_unit(row)
                         }
+                        MenuItem {
+                            text: qsTr("Properties")
+                            onTriggered: openProperties(row)
+                        }
+                    }
+
+                    TapHandler {
+                        onDoubleTapped: openProperties(row)
                     }
                 }
             }

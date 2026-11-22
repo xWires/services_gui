@@ -1,4 +1,4 @@
-use qtbridge::QModelItem;
+use qtbridge::{QModelItem, qobject};
 use zbus::{OwnedObjectPath, proxy};
 
 #[allow(dead_code)]
@@ -14,6 +14,20 @@ pub struct Unit {
     pub job_id: u32,
     pub job_type: String,
     pub job_object_path: String,
+}
+
+#[qobject]
+impl Unit {
+    qproperty!("name", Member = name, Constant);
+    qproperty!("description", Member = description, Constant);
+    qproperty!("load_state", Member = load_state, Constant);
+    qproperty!("active_state", Member = active_state, Constant);
+    qproperty!("sub_state", Member = sub_state, Constant);
+    qproperty!("followed_unit", Member = followed_unit, Constant);
+    qproperty!("unit_object_path", Member = unit_object_path, Constant);
+    qproperty!("job_id", Member = job_id, Constant);
+    qproperty!("job_type", Member = job_type, Constant);
+    qproperty!("job_object_path", Member = job_object_path, Constant);
 }
 
 #[proxy(

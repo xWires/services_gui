@@ -4,7 +4,7 @@ mod qt;
 use std::{cell::RefCell, rc::Rc};
 
 use futures_util::stream::StreamExt;
-use qtbridge::{QApp, QmlObject, qobject};
+use qtbridge::{QApp, QmlObject, include_bytes_qml, qobject};
 use zbus::Connection;
 
 use crate::{dbus::{ManagerProxy, Unit}, qt::UnitTableModel};
@@ -117,6 +117,11 @@ impl Backend {
     }
 
     #[qslot]
+    fn get_unit(&self, row: usize) -> Rc<RefCell<Unit>> {
+        Rc::new(RefCell::new(self.units.borrow().0.get(row).cloned().unwrap_or_default()))
+    }
+
+    #[qslot]
     fn can_start(&self, row: usize) -> bool {
         self.units.borrow().0.get(row).is_some_and(|u| u.active_state == "inactive")
     }
@@ -192,8 +197,10 @@ impl Backend {
 
 #[tokio::main]
 async fn main() {
+    include_bytes_qml!("qml", "qt/qml/services_gui");
+
     QApp::new()
         .register::<Backend>()
-        .load_qml(include_bytes!("qml/Main.qml"))
+        .load_qml_from_file("qrc:/qt/qml/services_gui/qml/Main.qml")
         .run();
 }
