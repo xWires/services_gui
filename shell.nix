@@ -6,11 +6,15 @@ let
 in
 pkgs.mkShell {
   buildInputs = with pkgs; [
+    cairo
+    gtk4
+    libadwaita
     libGLX
     qtEnv
   ];
 
   nativeBuildInputs = with pkgs; [
+    pkg-config
     qtcreator
   ];
 

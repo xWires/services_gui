@@ -3,8 +3,15 @@ name = "services_gui"
 version = "0.1.0"
 edition = "2024"
 
+[features]
+default = ["gtk", "qt"]
+gtk = ["relm4"] 
+qt = ["qtbridge"]
+
 [dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
 futures-util = "0.3.34"
-qtbridge = "0.4.1"
+qtbridge = { version = "0.4.1", optional = true }
+relm4 = { version = "0.11.0", features = ["gnome_50", "libadwaita"], optional = true }
 tokio = { version = "1.54.1", features = ["full"] }
 zbus = { version = "6.2.0", features = ["tokio"] }
