@@ -23,7 +23,7 @@ jobs:
         version: "6.10.*"
 
     - name: Install dependencies
-      run: sudo apt install libgtk-4-dev
+      run: sudo apt install libgtk-4-dev libadwaita-1-dev
 
     - name: Build
       run: cargo build --verbose
