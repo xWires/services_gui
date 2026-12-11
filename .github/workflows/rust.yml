@@ -22,6 +22,9 @@ jobs:
       with:
         version: "6.10.*"
 
+    - name: Install dependencies
+      run: sudo apt install libgtk-4-dev
+
     - name: Build
       run: cargo build --verbose
     - name: Run tests
